@@ -21,10 +21,13 @@ for (const name of readdirSync(outDir)) {
 const outFile = join(outDir, "entry.txt");
 writeFileSync(outFile, LINE, "utf8");
 
-// Verify what was written, byte for byte.
+// Verify what was written, byte for byte, and that it is exactly one line.
 const back = readFileSync(outFile, "utf8");
 if (back !== LINE) {
   throw new Error("entry.txt does not match the chosen line");
+}
+if (back.includes("\n") || back.includes("\r")) {
+  throw new Error("entry.txt must be a single line");
 }
 if (LINE.length < 1 || LINE.length > 200 || LINE.trim().length === 0) {
   throw new Error("line fails the 1-200 character gate");
